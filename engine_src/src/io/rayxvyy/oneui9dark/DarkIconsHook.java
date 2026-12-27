@@ -6,6 +6,8 @@ import android.content.pm.LauncherActivityInfo;
 import android.content.pm.PackageItemInfo;
 import android.graphics.drawable.Drawable;
 
+import java.util.Set;
+
 import de.robv.android.xposed.IXposedHookLoadPackage;
 import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.XC_MethodHook;
@@ -38,9 +40,10 @@ public class DarkIconsHook implements IXposedHookZygoteInit, IXposedHookLoadPack
             return;
         }
 
-        XposedBridge.log("[OneUI9DarkIcons] Hooking " + host + " (v2.1.0)");
+        XposedBridge.log("[OneUI9DarkIcons] Hooking " + host + " (v2.2.0)");
+        int hooked = 0;
 
-        // 1. LauncherActivityInfo: AOSP + Samsung One UI semGetBadgedIconForIconTray
+        // 1. LauncherActivityInfo: AOSP + Samsung One UI tray icon methods
         XC_MethodHook launcherHook = new XC_MethodHook() {
             @Override
             protected void afterHookedMethod(MethodHookParam param) {
@@ -63,9 +66,9 @@ public class DarkIconsHook implements IXposedHookZygoteInit, IXposedHookLoadPack
                 }
             }
         };
-        safeHookAll(LauncherActivityInfo.class, "getIcon", launcherHook);
-        safeHookAll(LauncherActivityInfo.class, "getBadgedIcon", launcherHook);
-        safeHookAll(LauncherActivityInfo.class, "semGetBadgedIconForIconTray", launcherHook);
+        hooked += safeHookAll(LauncherActivityInfo.class, "getIcon", launcherHook);
+        hooked += safeHookAll(LauncherActivityInfo.class, "getBadgedIcon", launcherHook);
+        hooked += safeHookAll(LauncherActivityInfo.class, "semGetBadgedIconForIconTray", launcherHook);
 
         // 2. PackageItemInfo: loadUnbadgedIcon & loadIcon
         XC_MethodHook itemHook = new XC_MethodHook() {
@@ -89,10 +92,10 @@ public class DarkIconsHook implements IXposedHookZygoteInit, IXposedHookLoadPack
                 }
             }
         };
-        safeHookAll(PackageItemInfo.class, "loadUnbadgedIcon", itemHook);
-        safeHookAll(PackageItemInfo.class, "loadIcon", itemHook);
+        hooked += safeHookAll(PackageItemInfo.class, "loadUnbadgedIcon", itemHook);
+        hooked += safeHookAll(PackageItemInfo.class, "loadIcon", itemHook);
 
-        // 3. ApplicationPackageManager: AOSP + Samsung One UI semGet*IconForIconTray
+        // 3. ApplicationPackageManager: universal getDrawable(pkg, appInfo.icon, appInfo) + icon methods
         Class<?> apm = XposedHelpers.findClassIfExists("android.app.ApplicationPackageManager", lpparam.classLoader);
         if (apm != null) {
             XC_MethodHook apmHook = new XC_MethodHook() {
@@ -116,20 +119,83 @@ public class DarkIconsHook implements IXposedHookZygoteInit, IXposedHookLoadPack
                     }
                 }
             };
-            safeHookAll(apm, "getApplicationIcon", apmHook);
-            safeHookAll(apm, "getActivityIcon", apmHook);
-            safeHookAll(apm, "semGetActivityIconForIconTray", apmHook);
-            safeHookAll(apm, "semGetApplicationIconForIconTray", apmHook);
+            hooked += safeHookAll(apm, "getApplicationIcon", apmHook);
+            hooked += safeHookAll(apm, "getActivityIcon", apmHook);
+            hooked += safeHookAll(apm, "semGetActivityIconForIconTray", apmHook);
+            hooked += safeHookAll(apm, "semGetApplicationIconForIconTray", apmHook);
+
+            // Universal funnel: ApplicationPackageManager.getDrawable(String packageName, int resid, ApplicationInfo appInfo)
+            XC_MethodHook getDrawableHook = new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    if (Boolean.TRUE.equals(IN_HOOK.get())) return;
+                    Object res = param.getResult();
+                    if (!(res instanceof Drawable)) return;
+                    if (param.args == null || param.args.length < 3) return;
+                    if (!(param.args[0] instanceof String) || !(param.args[1] instanceof Integer) || !(param.args[2] instanceof ApplicationInfo)) {
+                        return;
+                    }
+                    String pkg = (String) param.args[0];
+                    int resid = (Integer) param.args[1];
+                    ApplicationInfo ai = (ApplicationInfo) param.args[2];
+                    if (resid == 0 || (resid != ai.icon && resid != ai.logo)) {
+                        return;
+                    }
+                    try {
+                        IN_HOOK.set(Boolean.TRUE);
+                        Drawable out = DarkIconTransformer.transform(pkg, (Drawable) res, host);
+                        if (out != null && out != res) {
+                            param.setResult(out);
+                        }
+                    } catch (Throwable t) {
+                        XposedBridge.log(t);
+                    } finally {
+                        IN_HOOK.set(Boolean.FALSE);
+                    }
+                }
+            };
+            hooked += safeHookAll(apm, "getDrawable", getDrawableHook);
         }
 
-        XposedBridge.log("[OneUI9DarkIcons] Hooked " + host + " cleanly!");
+        // 4. Samsung SemAppIconSolution (used by One UI Home / HoneySpace icon tray)
+        Class<?> semIcon = XposedHelpers.findClassIfExists("android.app.SemAppIconSolution", lpparam.classLoader);
+        if (semIcon != null) {
+            XC_MethodHook semHook = new XC_MethodHook() {
+                @Override
+                protected void afterHookedMethod(MethodHookParam param) {
+                    if (Boolean.TRUE.equals(IN_HOOK.get())) return;
+                    Object res = param.getResult();
+                    if (!(res instanceof Drawable)) return;
+                    String pkg = extractPackageFromArgs(param.args);
+                    if (pkg == null) return;
+                    try {
+                        IN_HOOK.set(Boolean.TRUE);
+                        Drawable out = DarkIconTransformer.transform(pkg, (Drawable) res, host);
+                        if (out != null && out != res) {
+                            param.setResult(out);
+                        }
+                    } catch (Throwable t) {
+                        XposedBridge.log(t);
+                    } finally {
+                        IN_HOOK.set(Boolean.FALSE);
+                    }
+                }
+            };
+            hooked += safeHookAll(semIcon, "getThemeIconWithBG", semHook);
+            hooked += safeHookAll(semIcon, "getAppIconFromTheme", semHook);
+            hooked += safeHookAll(semIcon, "applyPrimaryColorToIcon", semHook);
+        }
+
+        XposedBridge.log("[OneUI9DarkIcons] Hooked " + host + " cleanly! methods=" + hooked);
     }
 
-    private static void safeHookAll(Class<?> cls, String methodName, XC_MethodHook hook) {
+    private static int safeHookAll(Class<?> cls, String methodName, XC_MethodHook hook) {
         try {
-            XposedBridge.hookAllMethods(cls, methodName, hook);
+            Set<XC_MethodHook.Unhook> set = XposedBridge.hookAllMethods(cls, methodName, hook);
+            return set != null ? set.size() : 0;
         } catch (Throwable t) {
             XposedBridge.log("[OneUI9DarkIcons] skip " + cls.getSimpleName() + "." + methodName + ": " + t);
+            return 0;
         }
     }
 
@@ -137,7 +203,8 @@ public class DarkIconsHook implements IXposedHookZygoteInit, IXposedHookLoadPack
         if (args == null) return null;
         for (Object arg : args) {
             if (arg instanceof String) {
-                return (String) arg;
+                String s = (String) arg;
+                if (s.contains(".")) return s;
             }
             if (arg instanceof ApplicationInfo) {
                 return ((ApplicationInfo) arg).packageName;

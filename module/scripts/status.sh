@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# Outputs strict, valid JSON status for the KernelSU WebUI (v2.1.0 Vector Engine)
+# Outputs strict, valid JSON status for the KernelSU WebUI (v2.2.0 Vector Engine)
 
 MODDIR=$(cd "${0%/*}/.." && pwd)
 STATE_FILE="$MODDIR/config/state.conf"
@@ -30,15 +30,27 @@ HOOK_HOST=""
 CUSTOM_HITS=0
 AUTO_HITS=0
 
-# Read latest heartbeat from logcat (VectorLegacyBridge / LSPosed-Bridge)
-LAST_LINE=$(logcat -d -t 500 2>/dev/null | grep '\[OneUI9DarkIcons\]' | tail -n 1)
+# Check Vector / LSPosed module logs directly as root, plus logcat fallback
+LOG_CONTENT=""
+for lf in /data/adb/lspd/log/modules_*.log /data/adb/lspd/log/all_*.log /data/adb/vector/log/modules_*.log /data/adb/vector/log/all_*.log; do
+    [ -f "$lf" ] && LOG_CONTENT="$lf"
+done
+
+if [ -n "$LOG_CONTENT" ]; then
+    LAST_LINE=$(grep '\[OneUI9DarkIcons\]' "$LOG_CONTENT" 2>/dev/null | tail -n 1)
+    ACTIVE_LINE=$(grep '\[OneUI9DarkIcons\] ACTIVE' "$LOG_CONTENT" 2>/dev/null | tail -n 1)
+else
+    LAST_LINE=$(logcat -d -t 500 2>/dev/null | grep '\[OneUI9DarkIcons\]' | tail -n 1)
+    ACTIVE_LINE=$(logcat -d -t 500 2>/dev/null | grep '\[OneUI9DarkIcons\] ACTIVE' | tail -n 1)
+fi
+
 case "$LAST_LINE" in
     *"ACTIVE"*|*"Hooked"*)
         HOOK_ACTIVE="true"
         ;;
 esac
+
 if [ "$HOOK_ACTIVE" = "true" ]; then
-    ACTIVE_LINE=$(logcat -d -t 500 2>/dev/null | grep '\[OneUI9DarkIcons\] ACTIVE' | tail -n 1)
     if [ -n "$ACTIVE_LINE" ]; then
         HOOK_HOST=$(printf '%s' "$ACTIVE_LINE" | sed -n 's/.*host=\([^ ]*\).*/\1/p')
         CH=$(printf '%s' "$ACTIVE_LINE" | sed -n 's/.*custom=\([0-9]*\).*/\1/p')

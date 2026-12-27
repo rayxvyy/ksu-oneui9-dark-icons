@@ -37,14 +37,20 @@ set_perm_recursive "$MODPATH/scripts" 0 0 0755 0755
 [ -f "$MODPATH/service.sh" ] && set_perm "$MODPATH/service.sh" 0 0 0755
 [ -f "$MODPATH/uninstall.sh" ] && set_perm "$MODPATH/uninstall.sh" 0 0 0755
 
-# Install bundled Vector/Xposed Dark Icon Engine APK
+# Install bundled Vector/Xposed Dark Icon Engine APK (auto-replaces on signature mismatch)
 ENGINE_APK="$MODPATH/engine/OneUI9DarkIconsEngine.apk"
 if [ -f "$ENGINE_APK" ]; then
     ui_print "- Installing Dark Icon Engine APK for Vector/LSPosed..."
     if pm install -r -g "$ENGINE_APK" >/dev/null 2>&1 || pm install -r "$ENGINE_APK" >/dev/null 2>&1; then
         ui_print "- Engine APK installed! (io.rayxvyy.oneui9dark)"
     else
-        ui_print "! Note: pm install will complete automatically on next boot."
+        ui_print "- Updating Engine APK (replacing previous signature)..."
+        pm uninstall io.rayxvyy.oneui9dark >/dev/null 2>&1
+        if pm install "$ENGINE_APK" >/dev/null 2>&1; then
+            ui_print "- Engine APK updated! Re-enable it in Vector Manager."
+        else
+            ui_print "! Note: pm install will complete automatically on next boot."
+        fi
     fi
 fi
 

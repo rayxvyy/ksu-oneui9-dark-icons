@@ -285,8 +285,9 @@ public final class DarkIconTransformer {
     }
 
     private static void logStatsThrottled(String host, String style) {
+        int total = CUSTOM_HITS.get() + AUTO_HITS.get();
         long now = System.currentTimeMillis();
-        if (now - lastLogMs < 8000L) return;
+        if (total > 3 && (now - lastLogMs < 8000L)) return;
         lastLogMs = now;
         XposedBridge.log("[OneUI9DarkIcons] ACTIVE host=" + host + " style=" + style
                 + " custom=" + CUSTOM_HITS.get() + " auto=" + AUTO_HITS.get());
