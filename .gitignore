@@ -3,6 +3,7 @@ dist/
 module/system/product/overlay/*.apk
 module/engine/*.apk
 module/icons/
+engine_src/assets/icons/
 __pycache__/
 *.pyc
 .DS_Store

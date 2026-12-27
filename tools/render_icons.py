@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "apps.json"
 PREVIEWS_DIR = ROOT / "module" / "webroot" / "previews"
 CUSTOM_DIR = ROOT / "custom_icons"
-OUT_ICONS_DIR = ROOT / "module" / "icons"
+OUT_ICONS_DIR = ROOT / "engine_src" / "assets" / "icons"
 
 
 def main() -> None:
