@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>One UI 9 & iOS 27 Dark Icons</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill" id="deviceBadge">Android 17 · One UI 9</span>
+        <span class="pill pill-accent" id="overlayBadge">Checking RROs...</span>
+      </div>
+      <h1>Dark Icons</h1>
+      <p class="subtitle">System-wide KernelSU RRO overlays for Samsung One UI 9</p>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Icon Style</h2>
+        <span class="status-text" id="activeStyleLabel">Loading...</span>
+      </div>
+
+      <div class="style-grid" id="styleGrid">
+        <button class="style-card" data-style="oneui_dark" type="button">
+          <div class="mini-preview">
+            <img src="previews/oneui_dark/phone.svg" alt="Phone" />
+            <img src="previews/oneui_dark/camera.svg" alt="Camera" />
+            <img src="previews/oneui_dark/gallery.svg" alt="Gallery" />
+            <img src="previews/oneui_dark/settings.svg" alt="Settings" />
+          </div>
+          <div class="style-meta">
+            <strong>One UI 9 Dark</strong>
+            <span>Obsidian squircle · Vibrant Samsung glyphs</span>
+          </div>
+          <span class="check-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="style-card" data-style="ios27_dark" type="button">
+          <div class="mini-preview">
+            <img src="previews/ios27_dark/phone.svg" alt="Phone" />
+            <img src="previews/ios27_dark/camera.svg" alt="Camera" />
+            <img src="previews/ios27_dark/gallery.svg" alt="Gallery" />
+            <img src="previews/ios27_dark/settings.svg" alt="Settings" />
+          </div>
+          <div class="style-meta">
+            <strong>iOS 27 Dark</strong>
+            <span>Liquid Glass midnight · Luminous neon glyphs</span>
+          </div>
+          <span class="check-dot" aria-hidden="true"></span>
+        </button>
+
+        <button class="style-card style-card-compact" data-style="stock" type="button">
+          <div class="style-meta">
+            <strong>Stock Icons (Off)</strong>
+            <span>Disable all dark icon overlays without uninstalling</span>
+          </div>
+          <span class="check-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="controls-row">
+        <label class="toggle">
+          <input type="checkbox" id="autoRefreshToggle" checked />
+          <span>Auto-refresh One UI Home on switch</span>
+        </label>
+        <button class="btn-ghost" id="refreshBtn" type="button">Refresh Status</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Included Samsung Apps</h2>
+        <div class="preview-tabs">
+          <button class="tab active" data-preview="oneui_dark" type="button">One UI Dark</button>
+          <button class="tab" data-preview="ios27_dark" type="button">iOS 27 Dark</button>
+        </div>
+      </div>
+      <div class="icon-grid" id="iconGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>RRO Overlay Diagnostics</h2>
+        <span class="status-text" id="diagCount">0 / 0</span>
+      </div>
+      <div class="diag-list" id="diagList">
+        <p class="muted">Loading registered overlays from OverlayManagerService...</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

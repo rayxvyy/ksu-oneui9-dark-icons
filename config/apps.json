@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "targetOs": "Android 17 / Samsung One UI 9",
+  "minSdk": 34,
+  "targetSdk": 37,
+  "overlayPrefix": "io.ksu.oneui9.darkicons",
+  "styles": {
+    "oneui_dark": {
+      "id": "oneui_dark",
+      "name": "One UI 9 Dark",
+      "shortName": "One UI Dark",
+      "description": "Samsung One UI 9 dark squircle icons with obsidian surfaces and vibrant One UI accents",
+      "bgTop": "#1C2029",
+      "bgBottom": "#111319",
+      "rimColor": "#2C3342",
+      "shape": "squircle"
+    },
+    "ios27_dark": {
+      "id": "ios27_dark",
+      "name": "iOS 27 Dark",
+      "shortName": "iOS 27 Dark",
+      "description": "iOS 27 Liquid Glass dark icons with midnight gradient depth and luminous neon-tinted glyphs",
+      "bgTop": "#242428",
+      "bgBottom": "#0B0B0E",
+      "rimColor": "#3A3A44",
+      "shape": "ios_glass"
+    }
+  },
+  "apps": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "package": "com.samsung.android.dialer",
+      "oneuiAccent": "#34D37B",
+      "iosAccent": "#30D158",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "messages",
+      "label": "Messages",
+      "package": "com.samsung.android.messaging",
+      "oneuiAccent": "#3B9EFF",
+      "iosAccent": "#32D74B",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "contacts",
+      "label": "Contacts",
+      "package": "com.samsung.android.app.contacts",
+      "oneuiAccent": "#FF8A3D",
+      "iosAccent": "#AC8E68",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Camera",
+      "package": "com.sec.android.app.camera",
+      "oneuiAccent": "#FF4D5E",
+      "iosAccent": "#D1D1D6",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "package": "com.sec.android.gallery3d",
+      "oneuiAccent": "#FF5C8A",
+      "iosAccent": "#FF6482",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "package": "com.android.settings",
+      "oneuiAccent": "#8E9AAF",
+      "iosAccent": "#98989D",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "clock",
+      "label": "Clock",
+      "package": "com.sec.android.app.clockpackage",
+      "oneuiAccent": "#5B8DEF",
+      "iosAccent": "#FF9F0A",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "calendar",
+      "label": "Calendar",
+      "package": "com.samsung.android.calendar",
+      "oneuiAccent": "#4B7BFF",
+      "iosAccent": "#FF453A",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "calculator",
+      "label": "Calculator",
+      "package": "com.sec.android.app.popupcalculator",
+      "oneuiAccent": "#38C98F",
+      "iosAccent": "#FF9F0A",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "myfiles",
+      "label": "My Files",
+      "package": "com.sec.android.app.myfiles",
+      "oneuiAccent": "#FFB338",
+      "iosAccent": "#0A84FF",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "internet",
+      "label": "Samsung Internet",
+      "package": "com.sec.android.app.sbrowser",
+      "oneuiAccent": "#8C6BFF",
+      "iosAccent": "#5AC8FA",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "notes",
+      "label": "Samsung Notes",
+      "package": "com.samsung.android.app.notes",
+      "oneuiAccent": "#FF7A59",
+      "iosAccent": "#FFD60A",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "package": "com.sec.android.daemonapp",
+      "oneuiAccent": "#4FC3F7",
+      "iosAccent": "#64D2FF",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "store",
+      "label": "Galaxy Store",
+      "package": "com.sec.android.app.samsungapps",
+      "oneuiAccent": "#FF4F79",
+      "iosAccent": "#0A84FF",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "music",
+      "label": "Samsung Music",
+      "package": "com.sec.android.app.music",
+      "oneuiAccent": "#B36BFF",
+      "iosAccent": "#FA2D48",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "Samsung Health",
+      "package": "com.sec.android.app.shealth",
+      "oneuiAccent": "#2EE59D",
+      "iosAccent": "#FF375F",
+      "iconTargets": [
+        "mipmap/ic_launcher",
+        "drawable/ic_launcher",
+        "drawable/ic_launcher_foreground",
+        "drawable/ic_launcher_background"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+build/
+dist/
+module/system/product/overlay/*.apk
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

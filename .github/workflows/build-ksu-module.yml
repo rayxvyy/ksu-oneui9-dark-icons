@@ -1,0 +1,36 @@
+name: Build One UI 9 Dark Icons KernelSU Module
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-ksu-module:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up JDK 17 (for keytool & apksigner)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Generate RRO overlay sources & WebUI previews
+        run: python3 tools/generate_starter_icons.py
+
+      - name: Compile signed RRO APKs and package KernelSU zip
+        run: python3 tools/build_module.py
+
+      - name: Upload flashable KernelSU module zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: OneUI9-DarkIcons-KSU
+          path: dist/OneUI9-DarkIcons-KSU.zip
