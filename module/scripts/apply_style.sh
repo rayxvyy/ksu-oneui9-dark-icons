@@ -1,25 +1,24 @@
 #!/system/bin/sh
-# Apply style: oneui_dark | ios27_dark | stock
-# Also manages Universal Auto-Dark (Android 17 / One UI 9 forced dark icons for ALL 3rd-party apps)
-# and iOS-style System Dark Mode auto-sync.
+# Syncs config & high-res icons into /data/local/tmp/oneui9_dark_icons (world-readable
+# by One UI Home / SystemUI) and refreshes One UI Home so changes take effect immediately.
 #
 # Usage:
 #   apply_style.sh <style> [--refresh-launcher | --no-refresh]
 #   apply_style.sh --config <KEY> <VALUE>
+#   apply_style.sh --sync-only
 
 MODDIR=$(cd "${0%/*}/.." && pwd)
 STATE_FILE="$MODDIR/config/state.conf"
-BACKUP_THEME="$MODDIR/config/orig_theme_packages.txt"
-PREFIX="io.ksu.oneui9.darkicons"
+SHARED_DIR="/data/local/tmp/oneui9_dark_icons"
 
-STYLE="oneui_dark"
-LAST_DARK_STYLE="oneui_dark"
+STYLE="ios27_dark"
+LAST_DARK_STYLE="ios27_dark"
 AUTO_REFRESH_LAUNCHER=1
 UNIVERSAL_DARK_ALL=1
 AUTO_SYNC_NIGHT=0
 [ -f "$STATE_FILE" ] && . "$STATE_FILE"
 
-save_state() {
+save_and_sync() {
     mkdir -p "$MODDIR/config"
     cat <<EOF > "$STATE_FILE"
 STYLE=$STYLE
@@ -28,113 +27,69 @@ AUTO_REFRESH_LAUNCHER=$AUTO_REFRESH_LAUNCHER
 UNIVERSAL_DARK_ALL=$UNIVERSAL_DARK_ALL
 AUTO_SYNC_NIGHT=$AUTO_SYNC_NIGHT
 EOF
-}
 
-apply_universal_dark() {
-    mode="$1" # on | off
-    if [ "$mode" = "on" ]; then
-        if [ ! -f "$BACKUP_THEME" ]; then
-            settings get secure theme_customization_overlay_packages 2>/dev/null > "$BACKUP_THEME"
-        fi
-        # Enable Android 16/17 Auto-Themed Dark Icons + neutral obsidian palette for ALL 3rd-party apps
-        if [ "$STYLE" = "ios27_dark" ]; then
-            SEED_HEX="1C1C1E"
-        else
-            SEED_HEX="16181D"
-        fi
-        THEME_JSON="{\"android.theme.customization.color_source\":\"preset\",\"android.theme.customization.system_palette\":\"${SEED_HEX}\",\"android.theme.customization.accent_color\":\"${SEED_HEX}\",\"android.theme.customization.theme_style\":\"MONOCHROMATIC\",\"android.theme.customization.themed_icon\":\"true\",\"android.theme.customization.force_themed_icons\":\"true\"}"
-        settings put secure theme_customization_overlay_packages "$THEME_JSON" >/dev/null 2>&1
+    # Prepare world-readable mirror for One UI Home & SystemUI
+    mkdir -p "$SHARED_DIR/icons/oneui_dark" "$SHARED_DIR/icons/ios27_dark" "$SHARED_DIR/runtime"
+    cp "$STATE_FILE" "$SHARED_DIR/state.conf"
 
-        # Enable Samsung One UI native palette/dark icon wrapping for all 3rd-party apps
-        settings put system wallpapertheme_state 1 >/dev/null 2>&1
-        settings put system wallpapertheme_color_isgray 1 >/dev/null 2>&1
-        settings put system color_palette_app_icon 1 >/dev/null 2>&1
-        settings put secure color_palette_app_icon 1 >/dev/null 2>&1
-    else
-        if [ -f "$BACKUP_THEME" ]; then
-            ORIG=$(cat "$BACKUP_THEME" 2>/dev/null)
-            if [ -n "$ORIG" ] && [ "$ORIG" != "null" ]; then
-                settings put secure theme_customization_overlay_packages "$ORIG" >/dev/null 2>&1
-            else
-                settings delete secure theme_customization_overlay_packages >/dev/null 2>&1
-            fi
-        fi
-        settings put system color_palette_app_icon 0 >/dev/null 2>&1
-        settings put secure color_palette_app_icon 0 >/dev/null 2>&1
+    if [ -d "$MODDIR/icons/oneui_dark" ]; then
+        cp -f "$MODDIR/icons/oneui_dark/"*.png "$SHARED_DIR/icons/oneui_dark/" 2>/dev/null
     fi
+    if [ -d "$MODDIR/icons/ios27_dark" ]; then
+        cp -f "$MODDIR/icons/ios27_dark/"*.png "$SHARED_DIR/icons/ios27_dark/" 2>/dev/null
+    fi
+
+    chmod 0755 "$SHARED_DIR" "$SHARED_DIR/icons" "$SHARED_DIR/icons/oneui_dark" "$SHARED_DIR/icons/ios27_dark" 2>/dev/null
+    chmod 0644 "$SHARED_DIR/state.conf" "$SHARED_DIR/icons/oneui_dark/"*.png "$SHARED_DIR/icons/ios27_dark/"*.png 2>/dev/null
+    chmod 0777 "$SHARED_DIR/runtime" 2>/dev/null
+    # Ensure SELinux context allows app processes to read /data/local/tmp/oneui9_dark_icons
+    chcon -R u:object_r:shell_data_file:s0 "$SHARED_DIR" 2>/dev/null || true
 }
 
-# Handle config-only update from WebUI
+if [ "$1" = "--sync-only" ]; then
+    save_and_sync
+    echo "SYNCED STYLE=$STYLE"
+    exit 0
+fi
+
 if [ "$1" = "--config" ]; then
     KEY="$2"
     VAL="$3"
     case "$KEY" in
         AUTO_REFRESH_LAUNCHER) AUTO_REFRESH_LAUNCHER="$VAL" ;;
-        UNIVERSAL_DARK_ALL)
-            UNIVERSAL_DARK_ALL="$VAL"
-            if [ "$STYLE" != "stock" ]; then
-                if [ "$VAL" = "1" ]; then
-                    apply_universal_dark on
-                else
-                    apply_universal_dark off
-                fi
-                [ "$AUTO_REFRESH_LAUNCHER" = "1" ] && am force-stop com.sec.android.app.launcher >/dev/null 2>&1
-            fi
-            ;;
+        UNIVERSAL_DARK_ALL) UNIVERSAL_DARK_ALL="$VAL" ;;
         AUTO_SYNC_NIGHT) AUTO_SYNC_NIGHT="$VAL" ;;
     esac
-    save_state
+    save_and_sync
+    if [ "$KEY" = "UNIVERSAL_DARK_ALL" ] && [ "$AUTO_REFRESH_LAUNCHER" = "1" ]; then
+        am force-stop com.sec.android.app.launcher >/dev/null 2>&1
+    fi
     echo "CONFIG_SAVED $KEY=$VAL"
     exit 0
 fi
 
-STYLE="${1:-oneui_dark}"
+STYLE="${1:-ios27_dark}"
 REFRESH_ARG="${2:---refresh-launcher}"
 
 case "$STYLE" in
-    oneui_dark|ios27_dark)
-        LAST_DARK_STYLE="$STYLE"
-        ;;
+    oneui_dark|ios27_dark) LAST_DARK_STYLE="$STYLE" ;;
     stock) ;;
     *)
-        echo "Invalid style: $STYLE (expected: oneui_dark, ios27_dark, stock)" >&2
+        echo "Invalid style: $STYLE" >&2
         exit 1
         ;;
 esac
 
-save_state
-
-# Discover all registered overlays belonging to this module
-OVERLAYS=$(cmd overlay list --user 0 2>/dev/null | grep -o "${PREFIX}\.[a-zA-Z0-9_.]*" | sort -u)
-
-ENABLED_COUNT=0
-DISABLED_COUNT=0
-
-for pkg in $OVERLAYS; do
-    case "$pkg" in
-        "${PREFIX}.${STYLE}."*)
-            if [ "$STYLE" != "stock" ]; then
-                cmd overlay enable --user 0 "$pkg" >/dev/null 2>&1
-                cmd overlay set-priority --user 0 "$pkg" highest >/dev/null 2>&1
-                ENABLED_COUNT=$((ENABLED_COUNT + 1))
-            fi
-            ;;
-        *)
-            cmd overlay disable --user 0 "$pkg" >/dev/null 2>&1
-            DISABLED_COUNT=$((DISABLED_COUNT + 1))
-            ;;
-    esac
-done
-
-# Apply or revert Universal Auto-Dark for all remaining 3rd-party apps
-if [ "$STYLE" != "stock" ] && [ "$UNIVERSAL_DARK_ALL" = "1" ]; then
-    apply_universal_dark on
-else
-    apply_universal_dark off
-fi
+save_and_sync
 
 if [ "$REFRESH_ARG" = "--refresh-launcher" ]; then
+    # Clear One UI Home launcher cache & restart it so new icons appear immediately
     am force-stop com.sec.android.app.launcher >/dev/null 2>&1
 fi
 
-echo "STYLE=$STYLE ENABLED=$ENABLED_COUNT DISABLED=$DISABLED_COUNT UNIVERSAL=$UNIVERSAL_DARK_ALL"
+ICON_COUNT=0
+for _f in "$SHARED_DIR/icons/$STYLE/"*.png; do
+    [ -e "$_f" ] && ICON_COUNT=$((ICON_COUNT + 1))
+done
+
+echo "STYLE=$STYLE ICONS=$ICON_COUNT UNIVERSAL=$UNIVERSAL_DARK_ALL"

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.rayxvyy.oneui9dark"
+    android:versionCode="200"
+    android:versionName="2.0.0">
+
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="37" />
+
+    <application
+        android:label="One UI 9 &amp; iOS 27 Dark Icons Engine"
+        android:allowBackup="false">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="All-Apps Dark Icon Engine (One UI 9 Dark &amp; iOS 27 Dark) for Samsung One UI 9 / Android 17 by rayxvyy" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+    </application>
+</manifest>

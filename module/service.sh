@@ -1,35 +1,32 @@
 #!/system/bin/sh
-# Runs after boot completes to restore the user's selected icon style
-# and optionally auto-sync icons with System Dark Mode (like iOS).
+# Runs after boot completes: ensures Engine APK is installed, syncs shared icons,
+# and optionally auto-syncs icons with System Dark Mode (like iOS).
 
 MODDIR=${0%/*}
 STATE_FILE="$MODDIR/config/state.conf"
+ENGINE_APK="$MODDIR/engine/OneUI9DarkIconsEngine.apk"
 
-# Wait for Android boot completion
 while [ "$(getprop sys.boot_completed)" != "1" ]; do
     sleep 2
 done
 
-# Give OverlayManagerService time to register /product/overlay APKs
-sleep 4
+# Sync config and 256x256 PNGs to /data/local/tmp/oneui9_dark_icons
+sh "$MODDIR/scripts/apply_style.sh" --sync-only >/dev/null 2>&1
 
-STYLE="oneui_dark"
-LAST_DARK_STYLE="oneui_dark"
-AUTO_SYNC_NIGHT=0
-[ -f "$STATE_FILE" ] && . "$STATE_FILE"
+# Ensure Engine APK is installed if flashed before pm was ready
+if [ -f "$ENGINE_APK" ] && ! pm list packages 2>/dev/null | grep -q "io.rayxvyy.oneui9dark"; then
+    pm install -r "$ENGINE_APK" >/dev/null 2>&1
+fi
 
-sh "$MODDIR/scripts/apply_style.sh" "$STYLE" --no-refresh >/dev/null 2>&1
-
-# Lightweight background daemon: if AUTO_SYNC_NIGHT=1, automatically switch
-# icons to dark when System Dark Mode turns ON and stock when Light Mode turns ON.
+# Lightweight iOS-style System Dark Mode auto-sync daemon
 (
     LAST_NIGHT=""
     while true; do
-        sleep 6
+        sleep 5
         [ ! -f "$STATE_FILE" ] && continue
         AUTO_SYNC_NIGHT=0
-        LAST_DARK_STYLE="oneui_dark"
-        STYLE="oneui_dark"
+        LAST_DARK_STYLE="ios27_dark"
+        STYLE="ios27_dark"
         . "$STATE_FILE"
         [ "$AUTO_SYNC_NIGHT" != "1" ] && continue
 

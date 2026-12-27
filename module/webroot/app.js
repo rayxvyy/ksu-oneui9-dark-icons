@@ -141,24 +141,42 @@ function renderDiagnostics(status, errDetail) {
     ? `One UI ${Math.floor(Number(status.oneui) / 10000)}.${Math.floor((Number(status.oneui) % 10000) / 100)}`
     : "One UI";
   deviceBadge.textContent = `${status.model} · Android ${status.androidRelease} (API ${status.api}) · ${oneuiStr}`;
-  overlayBadge.textContent = `${status.activeCount} Active / ${status.registeredCount} Registered`;
-  diagCount.textContent = `${status.apkCount} APKs installed`;
 
-  if (!status.overlays || status.overlays.length === 0) {
-    list.innerHTML = `<p class="muted">0 RRO overlays registered yet (${status.apkCount} APKs found in module). Reboot once after flashing and verify Hybrid Mount / overlayfs is mounting /system/product/overlay.</p>`;
-    return;
+  const totalHits = (Number(status.customHits) || 0) + (Number(status.autoHits) || 0);
+  if (status.hookActive) {
+    overlayBadge.textContent = `Hook Active · ${totalHits} Icons Darkened`;
+    diagCount.textContent = `${status.iconCount} Custom PNGs`;
+  } else if (status.engineInstalled) {
+    overlayBadge.textContent = "Enable in Vector Manager";
+    diagCount.textContent = "Engine Installed";
+  } else {
+    overlayBadge.textContent = "Engine Not Installed";
+    diagCount.textContent = "Reboot Needed";
   }
 
-  list.innerHTML = status.overlays
+  const rows = [
+    { label: "Engine APK (io.rayxvyy.oneui9dark)", val: status.engineInstalled ? "installed" : "missing", cls: status.engineInstalled ? "enabled" : "unavailable" },
+    { label: "Vector Runtime Hook", val: status.hookActive ? `active (${status.hookHost || "launcher"})` : "waiting", cls: status.hookActive ? "enabled" : "unavailable" },
+    { label: "Custom Dark Icons Applied", val: `${status.customHits || 0}`, cls: "enabled" },
+    { label: "3rd-Party Apps Auto-Darkened", val: `${status.autoHits || 0}`, cls: "enabled" },
+    { label: "Bundled High-Res PNGs", val: `${status.iconCount || 0} / style`, cls: "disabled" },
+  ];
+
+  let html = rows
     .map(
-      (item) => `
+      (r) => `
         <div class="diag-item">
-          <span class="diag-pkg">${item.pkg.replace("io.ksu.oneui9.darkicons.", "")}</span>
-          <span class="diag-state ${item.state}">${item.state}</span>
+          <span class="diag-pkg">${r.label}</span>
+          <span class="diag-state ${r.cls}">${r.val}</span>
         </div>
       `
     )
     .join("");
+
+  if (!status.hookActive) {
+    html += `<p class="muted" style="margin-top:8px;">Open <strong>Vector Manager → Modules</strong>, enable <strong>One UI 9 &amp; iOS 27 Dark Icons Engine</strong> (One UI Home, SystemUI &amp; Settings are pre-selected), then tap a style above to restart One UI Home.</p>`;
+  }
+  list.innerHTML = html;
 }
 
 async function refreshStatus() {
