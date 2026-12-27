@@ -1,5 +1,7 @@
 build/
 dist/
+figma_raw/
+figma_icons/
 module/system/product/overlay/*.apk
 module/engine/*.apk
 module/icons/

@@ -100,16 +100,18 @@ function renderIconGrid() {
 function setActiveStyleUI(style) {
   activeStyle = style;
   const labels = {
-    oneui_dark: "One UI 9 Dark",
+    ios27_auto: "iOS 27 Auto (Light ↔ Dark)",
     ios27_dark: "iOS 27 Dark",
+    ios27_light: "iOS 27 Light",
+    oneui_dark: "One UI 9 Dark",
     stock: "Stock (Off)",
   };
   document.getElementById("activeStyleLabel").textContent = labels[style] || style;
   document.querySelectorAll(".style-card").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.style === style);
   });
-  if (style === "oneui_dark" || style === "ios27_dark") {
-    previewStyle = style;
+  if (style === "oneui_dark" || style === "ios27_dark" || style === "ios27_auto") {
+    previewStyle = style === "oneui_dark" ? "oneui_dark" : "ios27_dark";
     document.querySelectorAll(".tab").forEach((t) => {
       t.classList.toggle("active", t.dataset.preview === previewStyle);
     });

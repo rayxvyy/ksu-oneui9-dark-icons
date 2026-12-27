@@ -67,11 +67,11 @@ if [ "$1" = "--config" ]; then
     exit 0
 fi
 
-STYLE="${1:-ios27_dark}"
+STYLE="${1:-ios27_auto}"
 REFRESH_ARG="${2:---refresh-launcher}"
 
 case "$STYLE" in
-    oneui_dark|ios27_dark) LAST_DARK_STYLE="$STYLE" ;;
+    ios27_auto|ios27_dark|ios27_light|oneui_dark) LAST_DARK_STYLE="$STYLE" ;;
     stock) ;;
     *)
         echo "Invalid style: $STYLE" >&2

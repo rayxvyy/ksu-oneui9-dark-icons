@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Render high-res 256x256 PNG icons for the runtime Dark Icon Engine from
-module/webroot/previews/<style>/<app_id>.svg (or custom_icons/<style>/<app_id>.png)
-into module/icons/<style>/<packageName>.png.
+Render/copy all high-res 256x256 PNG icons (Figma iOS 27 Light & Dark,
+One UI 9 Dark, and official Liquid Glass templates) into
+engine_src/assets/icons/ so they are bundled directly inside
+OneUI9DarkIconsEngine.apk (100% SELinux-safe).
 """
 
 from __future__ import annotations
@@ -34,6 +35,20 @@ def main() -> None:
         shutil.rmtree(OUT_ICONS_DIR)
 
     count = 0
+
+    # 1. Copy all pre-prepared custom PNGs (including all 43 Figma iOS 27 Light,
+    #    43 Figma iOS 27 Dark, and both Liquid Glass templates!)
+    for sub in ("ios27_light", "ios27_dark", "oneui_dark", "templates"):
+        src_sub = CUSTOM_DIR / sub
+        if not src_sub.is_dir():
+            continue
+        dst_sub = OUT_ICONS_DIR / sub
+        dst_sub.mkdir(parents=True, exist_ok=True)
+        for png in src_sub.glob("*.png"):
+            shutil.copy2(png, dst_sub / png.name)
+            count += 1
+
+    # 2. Render SVG fallbacks for any catalog app not already covered by a custom/Figma PNG
     for style_id in styles:
         style_out = OUT_ICONS_DIR / style_id
         style_out.mkdir(parents=True, exist_ok=True)
@@ -41,24 +56,23 @@ def main() -> None:
             app_id = app["id"]
             pkg = app["package"]
             dst = style_out / f"{pkg}.png"
+            if dst.exists():
+                continue
 
             custom_by_id = CUSTOM_DIR / style_id / f"{app_id}.png"
-            custom_by_pkg = CUSTOM_DIR / style_id / f"{pkg}.png"
-            if custom_by_pkg.exists():
-                shutil.copy2(custom_by_pkg, dst)
-            elif custom_by_id.exists():
+            if custom_by_id.exists():
                 shutil.copy2(custom_by_id, dst)
             else:
                 svg = PREVIEWS_DIR / style_id / f"{app_id}.svg"
                 if not svg.exists():
-                    raise RuntimeError(f"Missing preview SVG: {svg}")
+                    continue
                 subprocess.run(
                     [rsvg, "-w", "256", "-h", "256", "-o", str(dst), str(svg)],
                     check=True,
                 )
             count += 1
 
-    print(f"Rendered {count} high-res 256x256 PNG icons into {OUT_ICONS_DIR}")
+    print(f"Prepared {count} high-res 256x256 PNG assets in {OUT_ICONS_DIR}")
 
 
 if __name__ == "__main__":
