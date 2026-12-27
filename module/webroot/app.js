@@ -1,25 +1,50 @@
 const MODDIR = "/data/adb/modules/oneui9_dark_icons";
 const APPS = [
-  { id: "phone", label: "Phone" },
-  { id: "messages", label: "Messages" },
-  { id: "contacts", label: "Contacts" },
-  { id: "camera", label: "Camera" },
-  { id: "gallery", label: "Gallery" },
-  { id: "settings", label: "Settings" },
-  { id: "clock", label: "Clock" },
-  { id: "calendar", label: "Calendar" },
-  { id: "calculator", label: "Calculator" },
-  { id: "myfiles", label: "My Files" },
-  { id: "internet", label: "Internet" },
-  { id: "notes", label: "Notes" },
-  { id: "weather", label: "Weather" },
-  { id: "store", label: "Galaxy Store" },
-  { id: "music", label: "Music" },
-  { id: "health", label: "Health" },
+  { id: "phone", label: "Phone", cat: "samsung" },
+  { id: "messages", label: "Messages", cat: "samsung" },
+  { id: "contacts", label: "Contacts", cat: "samsung" },
+  { id: "camera", label: "Camera", cat: "samsung" },
+  { id: "gallery", label: "Gallery", cat: "samsung" },
+  { id: "settings", label: "Settings", cat: "samsung" },
+  { id: "clock", label: "Clock", cat: "samsung" },
+  { id: "calendar", label: "Calendar", cat: "samsung" },
+  { id: "calculator", label: "Calculator", cat: "samsung" },
+  { id: "myfiles", label: "My Files", cat: "samsung" },
+  { id: "internet", label: "Internet", cat: "samsung" },
+  { id: "notes", label: "Notes", cat: "samsung" },
+  { id: "weather", label: "Weather", cat: "samsung" },
+  { id: "store", label: "Galaxy Store", cat: "samsung" },
+  { id: "music", label: "Music", cat: "samsung" },
+  { id: "health", label: "Health", cat: "samsung" },
+  { id: "whatsapp", label: "WhatsApp", cat: "third_party" },
+  { id: "instagram", label: "Instagram", cat: "third_party" },
+  { id: "youtube", label: "YouTube", cat: "third_party" },
+  { id: "tiktok", label: "TikTok", cat: "third_party" },
+  { id: "x", label: "X", cat: "third_party" },
+  { id: "telegram", label: "Telegram", cat: "third_party" },
+  { id: "discord", label: "Discord", cat: "third_party" },
+  { id: "spotify", label: "Spotify", cat: "third_party" },
+  { id: "chrome", label: "Chrome", cat: "third_party" },
+  { id: "gmail", label: "Gmail", cat: "third_party" },
+  { id: "maps", label: "Maps", cat: "third_party" },
+  { id: "photos", label: "Photos", cat: "third_party" },
+  { id: "playstore", label: "Play Store", cat: "third_party" },
+  { id: "reddit", label: "Reddit", cat: "third_party" },
+  { id: "snapchat", label: "Snapchat", cat: "third_party" },
+  { id: "facebook", label: "Facebook", cat: "third_party" },
+  { id: "messenger", label: "Messenger", cat: "third_party" },
+  { id: "netflix", label: "Netflix", cat: "third_party" },
+  { id: "chatgpt", label: "ChatGPT", cat: "third_party" },
+  { id: "github", label: "GitHub", cat: "third_party" },
+  { id: "brave", label: "Brave", cat: "third_party" },
+  { id: "drive", label: "Drive", cat: "third_party" },
+  { id: "amazon", label: "Amazon", cat: "third_party" },
+  { id: "uber", label: "Uber", cat: "third_party" },
 ];
 
 let previewStyle = "oneui_dark";
 let activeStyle = "oneui_dark";
+let activeCategory = "all";
 let cbCounter = 0;
 
 function hasKsuBridge() {
@@ -57,16 +82,19 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
 }
 
-function renderIconGrid(style) {
+function renderIconGrid() {
   const grid = document.getElementById("iconGrid");
-  grid.innerHTML = APPS.map(
-    (app) => `
+  const filtered = activeCategory === "all" ? APPS : APPS.filter((a) => a.cat === activeCategory);
+  grid.innerHTML = filtered
+    .map(
+      (app) => `
       <div class="app-tile">
-        <img src="previews/${style}/${app.id}.svg" alt="${app.label}" loading="lazy" />
+        <img src="previews/${previewStyle}/${app.id}.svg" alt="${app.label}" loading="lazy" />
         <span>${app.label}</span>
       </div>
     `
-  ).join("");
+    )
+    .join("");
 }
 
 function setActiveStyleUI(style) {
@@ -85,31 +113,39 @@ function setActiveStyleUI(style) {
     document.querySelectorAll(".tab").forEach((t) => {
       t.classList.toggle("active", t.dataset.preview === previewStyle);
     });
-    renderIconGrid(previewStyle);
+    renderIconGrid();
   }
 }
 
-function renderDiagnostics(status) {
+function renderDiagnostics(status, errDetail) {
   const list = document.getElementById("diagList");
   const diagCount = document.getElementById("diagCount");
   const overlayBadge = document.getElementById("overlayBadge");
   const deviceBadge = document.getElementById("deviceBadge");
 
+  if (errDetail) {
+    overlayBadge.textContent = "Status Error";
+    list.innerHTML = `<p class="muted">${errDetail}</p>`;
+    return;
+  }
+
   if (!status) {
     deviceBadge.textContent = "Browser Preview Mode";
-    overlayBadge.textContent = "16 Apps · 2 Styles";
+    overlayBadge.textContent = "40 Apps · 2 Styles";
     diagCount.textContent = "Demo";
     list.innerHTML = `<p class="muted">Open this WebUI inside KernelSU Manager on your Samsung One UI 9 device to toggle live RRO overlays.</p>`;
     return;
   }
 
-  const oneuiStr = status.oneui ? `One UI ${Math.floor(Number(status.oneui) / 10000)}.${Math.floor((Number(status.oneui) % 10000) / 100)}` : "One UI";
+  const oneuiStr = status.oneui
+    ? `One UI ${Math.floor(Number(status.oneui) / 10000)}.${Math.floor((Number(status.oneui) % 10000) / 100)}`
+    : "One UI";
   deviceBadge.textContent = `${status.model} · Android ${status.androidRelease} (API ${status.api}) · ${oneuiStr}`;
   overlayBadge.textContent = `${status.activeCount} Active / ${status.registeredCount} Registered`;
   diagCount.textContent = `${status.apkCount} APKs installed`;
 
   if (!status.overlays || status.overlays.length === 0) {
-    list.innerHTML = `<p class="muted">No RRO overlays registered yet. Ensure compiled APKs exist in /system/product/overlay, reboot once, and disable "Umount modules by default" in KernelSU Manager.</p>`;
+    list.innerHTML = `<p class="muted">0 RRO overlays registered yet (${status.apkCount} APKs found in module). Reboot once after flashing and verify Hybrid Mount / overlayfs is mounting /system/product/overlay.</p>`;
     return;
   }
 
@@ -131,17 +167,25 @@ async function refreshStatus() {
     renderDiagnostics(null);
     return;
   }
-  const res = await ksuExec(`sh "${MODDIR}/scripts/status.sh"`);
-  if (res.errno === 0 && res.stdout.trim().startsWith("{")) {
-    try {
-      const data = JSON.parse(res.stdout.trim());
+  try {
+    const res = await ksuExec(`sh "${MODDIR}/scripts/status.sh"`);
+    const out = (res.stdout || "").trim();
+    if (res.errno === 0 && out.startsWith("{")) {
+      const data = JSON.parse(out);
       setActiveStyleUI(data.style || "oneui_dark");
       document.getElementById("autoRefreshToggle").checked = Boolean(data.autoRefresh);
+      document.getElementById("universalDarkToggle").checked = Boolean(data.universalDark);
+      document.getElementById("autoSyncNightToggle").checked = Boolean(data.autoSyncNight);
       renderDiagnostics(data);
       return;
-    } catch (_) {}
+    }
+    const detail = `errno=${res.errno} | stdout=${out.slice(0, 180)} | stderr=${(res.stderr || "").slice(0, 180)}`;
+    renderDiagnostics(null, detail);
+    showToast("Status check returned an error — see Diagnostics");
+  } catch (err) {
+    renderDiagnostics(null, `JS error: ${err.message || err}`);
+    showToast("Status parse error — see Diagnostics");
   }
-  showToast("Could not read overlay status");
 }
 
 async function applyStyle(style) {
@@ -152,13 +196,27 @@ async function applyStyle(style) {
   }
   const autoRefresh = document.getElementById("autoRefreshToggle").checked;
   const flag = autoRefresh ? "--refresh-launcher" : "--no-refresh";
-  showToast("Applying overlays...");
+  showToast("Applying dark icons...");
   const res = await ksuExec(`sh "${MODDIR}/scripts/apply_style.sh" "${style}" "${flag}"`);
   if (res.errno === 0) {
     showToast(`Applied ${style} (${res.stdout.trim()})`);
     await refreshStatus();
   } else {
     showToast(`Failed: ${res.stderr || res.errno}`);
+  }
+}
+
+async function saveToggle(key, checked) {
+  const val = checked ? "1" : "0";
+  if (!hasKsuBridge()) {
+    showToast(`${key}=${val} (preview)`);
+    return;
+  }
+  const res = await ksuExec(`sh "${MODDIR}/scripts/apply_style.sh" --config "${key}" "${val}"`);
+  if (res.errno === 0) {
+    showToast(`Saved ${key === "UNIVERSAL_DARK_ALL" ? "All-Apps Auto-Dark" : key === "AUTO_SYNC_NIGHT" ? "Dark Mode Auto-Sync" : "Auto-Refresh"}: ${checked ? "ON" : "OFF"}`);
+  } else {
+    showToast(`Config error: ${res.stderr || res.errno}`);
   }
 }
 
@@ -170,11 +228,28 @@ document.querySelectorAll(".tab").forEach((tab) => {
   tab.addEventListener("click", () => {
     previewStyle = tab.dataset.preview;
     document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
-    renderIconGrid(previewStyle);
+    renderIconGrid();
   });
 });
 
+document.querySelectorAll(".chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    activeCategory = chip.dataset.cat;
+    document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+    renderIconGrid();
+  });
+});
+
+document.getElementById("universalDarkToggle").addEventListener("change", (e) => {
+  saveToggle("UNIVERSAL_DARK_ALL", e.target.checked);
+});
+document.getElementById("autoSyncNightToggle").addEventListener("change", (e) => {
+  saveToggle("AUTO_SYNC_NIGHT", e.target.checked);
+});
+document.getElementById("autoRefreshToggle").addEventListener("change", (e) => {
+  saveToggle("AUTO_REFRESH_LAUNCHER", e.target.checked);
+});
 document.getElementById("refreshBtn").addEventListener("click", refreshStatus);
 
-renderIconGrid(previewStyle);
+renderIconGrid();
 refreshStatus();

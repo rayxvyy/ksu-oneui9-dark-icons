@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "targetOs": "Android 17 / Samsung One UI 9",
   "minSdk": 34,
   "targetSdk": 37,
@@ -27,213 +27,46 @@
     }
   },
   "apps": [
-    {
-      "id": "phone",
-      "label": "Phone",
-      "package": "com.samsung.android.dialer",
-      "oneuiAccent": "#34D37B",
-      "iosAccent": "#30D158",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "messages",
-      "label": "Messages",
-      "package": "com.samsung.android.messaging",
-      "oneuiAccent": "#3B9EFF",
-      "iosAccent": "#32D74B",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "contacts",
-      "label": "Contacts",
-      "package": "com.samsung.android.app.contacts",
-      "oneuiAccent": "#FF8A3D",
-      "iosAccent": "#AC8E68",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "camera",
-      "label": "Camera",
-      "package": "com.sec.android.app.camera",
-      "oneuiAccent": "#FF4D5E",
-      "iosAccent": "#D1D1D6",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "gallery",
-      "label": "Gallery",
-      "package": "com.sec.android.gallery3d",
-      "oneuiAccent": "#FF5C8A",
-      "iosAccent": "#FF6482",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "settings",
-      "label": "Settings",
-      "package": "com.android.settings",
-      "oneuiAccent": "#8E9AAF",
-      "iosAccent": "#98989D",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "clock",
-      "label": "Clock",
-      "package": "com.sec.android.app.clockpackage",
-      "oneuiAccent": "#5B8DEF",
-      "iosAccent": "#FF9F0A",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "calendar",
-      "label": "Calendar",
-      "package": "com.samsung.android.calendar",
-      "oneuiAccent": "#4B7BFF",
-      "iosAccent": "#FF453A",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "calculator",
-      "label": "Calculator",
-      "package": "com.sec.android.app.popupcalculator",
-      "oneuiAccent": "#38C98F",
-      "iosAccent": "#FF9F0A",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "myfiles",
-      "label": "My Files",
-      "package": "com.sec.android.app.myfiles",
-      "oneuiAccent": "#FFB338",
-      "iosAccent": "#0A84FF",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "internet",
-      "label": "Samsung Internet",
-      "package": "com.sec.android.app.sbrowser",
-      "oneuiAccent": "#8C6BFF",
-      "iosAccent": "#5AC8FA",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "notes",
-      "label": "Samsung Notes",
-      "package": "com.samsung.android.app.notes",
-      "oneuiAccent": "#FF7A59",
-      "iosAccent": "#FFD60A",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "weather",
-      "label": "Weather",
-      "package": "com.sec.android.daemonapp",
-      "oneuiAccent": "#4FC3F7",
-      "iosAccent": "#64D2FF",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "store",
-      "label": "Galaxy Store",
-      "package": "com.sec.android.app.samsungapps",
-      "oneuiAccent": "#FF4F79",
-      "iosAccent": "#0A84FF",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "music",
-      "label": "Samsung Music",
-      "package": "com.sec.android.app.music",
-      "oneuiAccent": "#B36BFF",
-      "iosAccent": "#FA2D48",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    },
-    {
-      "id": "health",
-      "label": "Samsung Health",
-      "package": "com.sec.android.app.shealth",
-      "oneuiAccent": "#2EE59D",
-      "iosAccent": "#FF375F",
-      "iconTargets": [
-        "mipmap/ic_launcher",
-        "drawable/ic_launcher",
-        "drawable/ic_launcher_foreground",
-        "drawable/ic_launcher_background"
-      ]
-    }
+    { "id": "phone", "label": "Phone", "category": "samsung", "package": "com.samsung.android.dialer", "oneuiAccent": "#34D37B", "iosAccent": "#30D158", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "messages", "label": "Messages", "category": "samsung", "package": "com.samsung.android.messaging", "oneuiAccent": "#3B9EFF", "iosAccent": "#32D74B", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "contacts", "label": "Contacts", "category": "samsung", "package": "com.samsung.android.app.contacts", "oneuiAccent": "#FF8A3D", "iosAccent": "#AC8E68", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "camera", "label": "Camera", "category": "samsung", "package": "com.sec.android.app.camera", "oneuiAccent": "#FF4D5E", "iosAccent": "#D1D1D6", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "gallery", "label": "Gallery", "category": "samsung", "package": "com.sec.android.gallery3d", "oneuiAccent": "#FF5C8A", "iosAccent": "#FF6482", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "settings", "label": "Settings", "category": "samsung", "package": "com.android.settings", "oneuiAccent": "#8E9AAF", "iosAccent": "#98989D", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "clock", "label": "Clock", "category": "samsung", "package": "com.sec.android.app.clockpackage", "oneuiAccent": "#5B8DEF", "iosAccent": "#FF9F0A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "calendar", "label": "Calendar", "category": "samsung", "package": "com.samsung.android.calendar", "oneuiAccent": "#4B7BFF", "iosAccent": "#FF453A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "calculator", "label": "Calculator", "category": "samsung", "package": "com.sec.android.app.popupcalculator", "oneuiAccent": "#38C98F", "iosAccent": "#FF9F0A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "myfiles", "label": "My Files", "category": "samsung", "package": "com.sec.android.app.myfiles", "oneuiAccent": "#FFB338", "iosAccent": "#0A84FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "internet", "label": "Samsung Internet", "category": "samsung", "package": "com.sec.android.app.sbrowser", "oneuiAccent": "#8C6BFF", "iosAccent": "#5AC8FA", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "notes", "label": "Samsung Notes", "category": "samsung", "package": "com.samsung.android.app.notes", "oneuiAccent": "#FF7A59", "iosAccent": "#FFD60A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "weather", "label": "Weather", "category": "samsung", "package": "com.sec.android.daemonapp", "oneuiAccent": "#4FC3F7", "iosAccent": "#64D2FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "store", "label": "Galaxy Store", "category": "samsung", "package": "com.sec.android.app.samsungapps", "oneuiAccent": "#FF4F79", "iosAccent": "#0A84FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "music", "label": "Samsung Music", "category": "samsung", "package": "com.sec.android.app.music", "oneuiAccent": "#B36BFF", "iosAccent": "#FA2D48", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "health", "label": "Samsung Health", "category": "samsung", "package": "com.sec.android.app.shealth", "oneuiAccent": "#2EE59D", "iosAccent": "#FF375F", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+
+    { "id": "whatsapp", "label": "WhatsApp", "category": "third_party", "package": "com.whatsapp", "oneuiAccent": "#25D366", "iosAccent": "#30D158", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "mipmap/icon", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "instagram", "label": "Instagram", "category": "third_party", "package": "com.instagram.android", "oneuiAccent": "#FF5B99", "iosAccent": "#FF375F", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "youtube", "label": "YouTube", "category": "third_party", "package": "com.google.android.youtube", "oneuiAccent": "#FF3B30", "iosAccent": "#FF453A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "tiktok", "label": "TikTok", "category": "third_party", "package": "com.zhiliaoapp.musically", "oneuiAccent": "#FF2D55", "iosAccent": "#00F2EA", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "x", "label": "X", "category": "third_party", "package": "com.twitter.android", "oneuiAccent": "#E5E9F0", "iosAccent": "#FFFFFF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "telegram", "label": "Telegram", "category": "third_party", "package": "org.telegram.messenger", "oneuiAccent": "#38BDF8", "iosAccent": "#5AC8FA", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "discord", "label": "Discord", "category": "third_party", "package": "com.discord", "oneuiAccent": "#7289DA", "iosAccent": "#5E5CE6", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "spotify", "label": "Spotify", "category": "third_party", "package": "com.spotify.music", "oneuiAccent": "#1ED760", "iosAccent": "#30D158", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "chrome", "label": "Chrome", "category": "third_party", "package": "com.android.chrome", "oneuiAccent": "#60A5FA", "iosAccent": "#0A84FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "gmail", "label": "Gmail", "category": "third_party", "package": "com.google.android.gm", "oneuiAccent": "#F87171", "iosAccent": "#FF453A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "maps", "label": "Google Maps", "category": "third_party", "package": "com.google.android.apps.maps", "oneuiAccent": "#34D399", "iosAccent": "#30D158", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "photos", "label": "Google Photos", "category": "third_party", "package": "com.google.android.apps.photos", "oneuiAccent": "#FBBF24", "iosAccent": "#FFD60A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "playstore", "label": "Play Store", "category": "third_party", "package": "com.android.vending", "oneuiAccent": "#38BDF8", "iosAccent": "#64D2FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "reddit", "label": "Reddit", "category": "third_party", "package": "com.reddit.frontpage", "oneuiAccent": "#FF5700", "iosAccent": "#FF6961", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "snapchat", "label": "Snapchat", "category": "third_party", "package": "com.snapchat.android", "oneuiAccent": "#FFE600", "iosAccent": "#FFD60A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "facebook", "label": "Facebook", "category": "third_party", "package": "com.facebook.katana", "oneuiAccent": "#3B82F6", "iosAccent": "#0A84FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "messenger", "label": "Messenger", "category": "third_party", "package": "com.facebook.orca", "oneuiAccent": "#A855F7", "iosAccent": "#BF5AF2", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "netflix", "label": "Netflix", "category": "third_party", "package": "com.netflix.mediaclient", "oneuiAccent": "#E50914", "iosAccent": "#FF453A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "chatgpt", "label": "ChatGPT", "category": "third_party", "package": "com.openai.chatgpt", "oneuiAccent": "#10A37F", "iosAccent": "#64D2FF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "github", "label": "GitHub", "category": "third_party", "package": "com.github.android", "oneuiAccent": "#D0D7DE", "iosAccent": "#F2F2F7", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "brave", "label": "Brave", "category": "third_party", "package": "com.brave.browser", "oneuiAccent": "#FB542B", "iosAccent": "#FF9F0A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "drive", "label": "Google Drive", "category": "third_party", "package": "com.google.android.apps.docs", "oneuiAccent": "#34D399", "iosAccent": "#5AC8FA", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "amazon", "label": "Amazon", "category": "third_party", "package": "com.amazon.mShop.android.shopping", "oneuiAccent": "#FF9900", "iosAccent": "#FF9F0A", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] },
+    { "id": "uber", "label": "Uber", "category": "third_party", "package": "com.ubercab", "oneuiAccent": "#E2E8F0", "iosAccent": "#FFFFFF", "iconTargets": ["mipmap/ic_launcher", "mipmap/ic_launcher_round", "drawable/ic_launcher_foreground", "drawable/ic_launcher_background"] }
   ]
 }

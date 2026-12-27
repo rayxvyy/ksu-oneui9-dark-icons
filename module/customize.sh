@@ -3,6 +3,7 @@
 
 ui_print "========================================="
 ui_print "  One UI 9 & iOS 27 Dark Icons (RRO)"
+ui_print "  by rayxvyy"
 ui_print "========================================="
 
 API=$(getprop ro.build.version.sdk)
@@ -16,12 +17,12 @@ if [ -n "$ONEUI_VER" ]; then
 fi
 
 if [ -n "$API" ] && [ "$API" -lt 34 ]; then
-    ui_print "! Warning: Built for Android 14-17 (API 34-37). Older versions may ignore adaptive monochrome/RRO maps."
+    ui_print "! Warning: Built for Android 14-17 (API 34-37)."
 fi
 
 if [ "$KSU" = "true" ]; then
     ui_print "- KernelSU detected (ver: ${KSU_VER:-unknown})"
-    ui_print "- Tip: If overlays don't load, disable 'Umount modules by default' in KernelSU Manager."
+    ui_print "- Tip: Keep 'Umount modules by default' disabled in KernelSU Manager."
 fi
 
 # Preserve existing user style if upgrading
@@ -33,9 +34,12 @@ if [ -f "$OLD_STATE" ]; then
 else
     cat <<'EOF' > "$MODPATH/config/state.conf"
 STYLE=oneui_dark
+LAST_DARK_STYLE=oneui_dark
 AUTO_REFRESH_LAUNCHER=1
+UNIVERSAL_DARK_ALL=1
+AUTO_SYNC_NIGHT=0
 EOF
-    ui_print "- Default style set to: One UI 9 Dark"
+    ui_print "- Default style: One UI 9 Dark + Universal 3rd-Party Auto-Dark ON"
 fi
 
 # Set permissions
@@ -45,6 +49,9 @@ set_perm_recursive "$MODPATH/scripts" 0 0 0755 0755
 [ -f "$MODPATH/service.sh" ] && set_perm "$MODPATH/service.sh" 0 0 0755
 [ -f "$MODPATH/uninstall.sh" ] && set_perm "$MODPATH/uninstall.sh" 0 0 0755
 
-APK_COUNT=$(ls "$MODPATH/system/product/overlay/"*.apk 2>/dev/null | wc -l)
-ui_print "- Installed $APK_COUNT RRO overlay APK(s) into /system/product/overlay"
-ui_print "- Reboot to mount overlays, then use KernelSU WebUI or Action button to switch styles!"
+APK_COUNT=0
+for _f in "$MODPATH/system/product/overlay/"*.apk; do
+    [ -e "$_f" ] && APK_COUNT=$((APK_COUNT + 1))
+done
+ui_print "- Installed $APK_COUNT RRO overlay APK(s) (40 stock + 3rd-party apps)"
+ui_print "- Reboot to mount overlays, then open KernelSU WebUI or tap Action!"

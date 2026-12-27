@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.ksu.oneui9.darkicons.ios27_dark.tiktok"
+    android:versionCode="100"
+    android:versionName="1.0.0">
+
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="37" />
+
+    <overlay
+        android:targetPackage="com.zhiliaoapp.musically"
+        android:isStatic="false"
+        android:priority="100"
+        android:resourcesMap="@xml/overlays" />
+
+    <application
+        android:hasCode="false"
+        android:label="iOS 27 Dark - TikTok" />
+</manifest>

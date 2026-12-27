@@ -1,8 +1,8 @@
 id=oneui9_dark_icons
 name=One UI 9 & iOS 27 Dark Icons
-version=v1.0.0
-versionCode=100
-author=Nafay
-description=System-wide RRO dark icon overlays for Samsung One UI 9 (Android 17) with instant KernelSU WebUI and Action switcher between One UI 9 Dark and iOS 27 Dark.
+version=v1.1.0
+versionCode=110
+author=rayxvyy
+description=System-wide RRO dark icon overlays (40+ stock & 3rd-party apps) + Universal Auto-Dark icon engine for Samsung One UI 9 (Android 17) with One UI 9 Dark & iOS 27 Dark styles.
 actionIcon=webroot/previews/oneui_dark/gallery.svg
 webuiIcon=webroot/previews/ios27_dark/gallery.svg

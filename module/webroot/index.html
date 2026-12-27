@@ -14,7 +14,7 @@
         <span class="pill pill-accent" id="overlayBadge">Checking RROs...</span>
       </div>
       <h1>Dark Icons</h1>
-      <p class="subtitle">System-wide KernelSU RRO overlays for Samsung One UI 9</p>
+      <p class="subtitle">All-apps dark icon engine + 40 custom RRO overlays · by rayxvyy</p>
     </header>
 
     <section class="card">
@@ -27,13 +27,13 @@
         <button class="style-card" data-style="oneui_dark" type="button">
           <div class="mini-preview">
             <img src="previews/oneui_dark/phone.svg" alt="Phone" />
-            <img src="previews/oneui_dark/camera.svg" alt="Camera" />
-            <img src="previews/oneui_dark/gallery.svg" alt="Gallery" />
-            <img src="previews/oneui_dark/settings.svg" alt="Settings" />
+            <img src="previews/oneui_dark/whatsapp.svg" alt="WhatsApp" />
+            <img src="previews/oneui_dark/instagram.svg" alt="Instagram" />
+            <img src="previews/oneui_dark/youtube.svg" alt="YouTube" />
           </div>
           <div class="style-meta">
             <strong>One UI 9 Dark</strong>
-            <span>Obsidian squircle · Vibrant Samsung glyphs</span>
+            <span>Obsidian squircle · Samsung + 3rd-party apps</span>
           </div>
           <span class="check-dot" aria-hidden="true"></span>
         </button>
@@ -41,9 +41,9 @@
         <button class="style-card" data-style="ios27_dark" type="button">
           <div class="mini-preview">
             <img src="previews/ios27_dark/phone.svg" alt="Phone" />
-            <img src="previews/ios27_dark/camera.svg" alt="Camera" />
-            <img src="previews/ios27_dark/gallery.svg" alt="Gallery" />
-            <img src="previews/ios27_dark/settings.svg" alt="Settings" />
+            <img src="previews/ios27_dark/whatsapp.svg" alt="WhatsApp" />
+            <img src="previews/ios27_dark/instagram.svg" alt="Instagram" />
+            <img src="previews/ios27_dark/youtube.svg" alt="YouTube" />
           </div>
           <div class="style-meta">
             <strong>iOS 27 Dark</strong>
@@ -55,28 +55,55 @@
         <button class="style-card style-card-compact" data-style="stock" type="button">
           <div class="style-meta">
             <strong>Stock Icons (Off)</strong>
-            <span>Disable all dark icon overlays without uninstalling</span>
+            <span>Disable all dark overlays & restore stock palette</span>
           </div>
           <span class="check-dot" aria-hidden="true"></span>
         </button>
       </div>
 
-      <div class="controls-row">
-        <label class="toggle">
-          <input type="checkbox" id="autoRefreshToggle" checked />
-          <span>Auto-refresh One UI Home on switch</span>
+      <div class="toggles-stack">
+        <label class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Auto-Dark ALL 3rd-Party Apps</strong>
+            <span>Forces Android 17 / One UI 9 dark themed icons on every other installed app</span>
+          </div>
+          <input type="checkbox" id="universalDarkToggle" checked />
         </label>
+
+        <label class="toggle-row">
+          <div class="toggle-copy">
+            <strong>iOS-Style Auto-Sync with Dark Mode</strong>
+            <span>Automatically turns icons dark when System Dark Mode is ON, stock when Light</span>
+          </div>
+          <input type="checkbox" id="autoSyncNightToggle" />
+        </label>
+
+        <label class="toggle-row">
+          <div class="toggle-copy">
+            <strong>Auto-refresh One UI Home on switch</strong>
+            <span>Clears launcher icon cache immediately without rebooting</span>
+          </div>
+          <input type="checkbox" id="autoRefreshToggle" checked />
+        </label>
+      </div>
+
+      <div class="controls-row">
         <button class="btn-ghost" id="refreshBtn" type="button">Refresh Status</button>
       </div>
     </section>
 
     <section class="card">
       <div class="section-head">
-        <h2>Included Samsung Apps</h2>
+        <h2>Custom RRO Icons (40)</h2>
         <div class="preview-tabs">
-          <button class="tab active" data-preview="oneui_dark" type="button">One UI Dark</button>
-          <button class="tab" data-preview="ios27_dark" type="button">iOS 27 Dark</button>
+          <button class="tab active" data-preview="oneui_dark" type="button">One UI</button>
+          <button class="tab" data-preview="ios27_dark" type="button">iOS 27</button>
         </div>
+      </div>
+      <div class="filter-row">
+        <button class="chip active" data-cat="all" type="button">All (40)</button>
+        <button class="chip" data-cat="samsung" type="button">Samsung (16)</button>
+        <button class="chip" data-cat="third_party" type="button">3rd-Party (24)</button>
       </div>
       <div class="icon-grid" id="iconGrid"></div>
     </section>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<overlay>
+    <item target="mipmap/ic_launcher" value="@drawable/overlay_ic_launcher" />
+    <item target="mipmap/ic_launcher_round" value="@drawable/overlay_ic_launcher" />
+    <item target="drawable/ic_launcher_foreground" value="@drawable/overlay_ic_foreground" />
+    <item target="drawable/ic_launcher_background" value="@drawable/overlay_ic_background" />
+</overlay>

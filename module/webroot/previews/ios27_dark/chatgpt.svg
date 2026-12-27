@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#242428"/>
+      <stop offset="100%" stop-color="#0B0B0E"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="96" height="96" rx="24" fill="url(#bg)" stroke="#3A3A44" stroke-width="1.8"/>
+  <path d="M8,32 C8,15 15,8 32,8 L76,8 C93,8 100,15 100,32 L100,48 C72,58 36,58 8,48 Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  <circle cx="54" cy="54" r="30" fill="#64D2FF" fill-opacity="0.14"/>
+  <path d="M54,31 C60.5,31 66,35.5 67.5,41.5 C73.2,43.2 77,48.5 77,54.5 C77,61.0 72.5,66.5 66.5,68.0 C64.8,73.5 59.8,77 54,77 C47.5,77 42,72.5 40.5,66.5 C34.8,64.8 31,59.5 31,53.5 C31,47.0 35.5,41.5 41.5,40.0 C43.2,34.5 48.2,31 54,31 Z" fill="#64D2FF" fill-opacity="0.30"/>
+  <path d="M54,43 C60.1,43 65,47.9 65,54 C65,60.1 60.1,65 54,65 C47.9,65 43,60.1 43,54 C43,47.9 47.9,43 54,43 M54,48 C50.7,48 48,50.7 48,54 C48,57.3 50.7,60 54,60 C57.3,60 60,57.3 60,54 C60,50.7 57.3,48 54,48 Z" fill="#64D2FF" fill-opacity="1.00"/>
+</svg>
