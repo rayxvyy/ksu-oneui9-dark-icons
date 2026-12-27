@@ -37,9 +37,10 @@ refresh_oneui_home() {
     # Stop launcher first so SQLite icon cache isn't locked
     am force-stop com.sec.android.app.launcher >/dev/null 2>&1
     sleep 1
-    # Delete ONLY icon cache databases (NEVER launcher.db!) so layout is 100% preserved
-    rm -f /data/user/0/com.sec.android.app.launcher/databases/app_icons.db* 2>/dev/null
-    rm -f /data/user/0/com.sec.android.app.launcher/databases/*icon*.db* 2>/dev/null
+    # Delete ONLY icon cache databases (case-insensitive: catches One UI 9 IconDB.db / IconCache.db / app_icons.db)
+    # NEVER touches launcher.db or home layout DBs!
+    find /data/user/0/com.sec.android.app.launcher/databases -maxdepth 1 -type f -iname '*icon*' -delete 2>/dev/null
+    rm -f /data/user/0/com.sec.android.app.launcher/databases/*[Ii]con* 2>/dev/null
     rm -rf /data/user/0/com.sec.android.app.launcher/cache/* 2>/dev/null
     am force-stop com.sec.android.app.launcher >/dev/null 2>&1
 }
